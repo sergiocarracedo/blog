@@ -1,0 +1,16 @@
+src/content/blog/2026/2026-09-13-on-a-meet-2/index.en.mdx
+  h_f90ee31b03fc41 1-152
+.vscode/settings.json
+  h_f90ee31b03fc41 46-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "be97c5df863b725a22ba3845b450c8d55af704de",
+  "prompts": {},
+  "humans": {
+    "h_f90ee31b03fc41": {
+      "author": "Sergio Carracedo <hi@sergiocarracedo.es>"
+    }
+  }
+}
