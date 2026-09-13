@@ -1,0 +1,26 @@
+src/content/blog/2026/2026-09-13-on-a-meet-2/index.en.mdx
+  s_8585047ce541c0::t_c634ef6d90fc9e 2,18,22
+  h_f90ee31b03fc41 6
+  s_8585047ce541c0::t_e405c3be34f84f 16,20,24,30,37,44-50,52,54,61,63,65,67,105,149,152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "ab5c297299843d4f027bc618b281181d84c053b1",
+  "prompts": {},
+  "humans": {
+    "h_f90ee31b03fc41": {
+      "author": "Sergio Carracedo <hi@sergiocarracedo.es>"
+    }
+  },
+  "sessions": {
+    "s_8585047ce541c0": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f634f05affferD2uVyONqaRd56",
+        "model": "openai/gpt-5.6-sol"
+      },
+      "human_author": "Sergio Carracedo <hi@sergiocarracedo.es>"
+    }
+  }
+}
