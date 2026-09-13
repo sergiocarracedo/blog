@@ -1,9 +1,9 @@
 ---
-title: 'On a meet 2'
+title: 'On a Meet, Part 2: The CLI'
 pubDate: 2026-09-14
 slug: on-a-meet-cli
 heroVideo: ./cover.webm
-heroImage: ./cover.png
+heroImage: ./cover.jpeg
 heroImageMeta:
   prompt: ''
   author: 'Gemini Nano Banana + Ommi'
@@ -13,58 +13,58 @@ tags:
   - productivity
 ---
 
-Two years ago I :astro-ref[wrote and article about how to turn on a "LIVE"]{path="blog/2024/2024-06-16-real-world-on-a-meeting-light-sign"} light sign when the webcam is on (and turn off when the webcam turn off).
+Two years ago, I :astro-ref[wrote an article about how to turn on a "LIVE"]{path="blog/2024/2024-06-16-real-world-on-a-meeting-light-sign"} light sign when the webcam is on (and turn it off when the webcam turns off).
 
-As I mentioned in the original post, this is very useful for me as I share the working room with my wife, and this allows us to know when the other is on a meet even if is not talking to avoid noise.
+As I mentioned in the original post, this is very useful for me, as I share a home office with my wife. It allows us to know when the other is in a meeting, even if they are not talking, so we can avoid making noise.
 
-Thanks to the power of homeassistant, the use case got more complex, for example, now i turn on a 32x32 pixel screen, the govee hexa and other applicances when we are "live".
+Thanks to the power of Home Assistant, the use case has become more complex. For example, I now turn on a 32x32-pixel screen, the Govee Hexa, and other appliances when we are "live."
 
-When I join to New relic on 2024 I started to use a macos computer and I needed to find the way of do the same on mac as the detection method (v4l2) doesn't work on macos. I adapted the [script @antonmry created for macos](https://gist.github.com/antonmry/8bf2d07db75df538c385bfa1cd6d5cf2), but in Tahoe, the log observed changed and I should modify it. 
+When I joined New Relic in 2024, I started using a macOS computer and needed to find a way to do the same on a Mac, as the detection method (v4l2) doesn't work on macOS. I adapted the [script @antonmry created for macOS](https://gist.github.com/antonmry/8bf2d07db75df538c385bfa1cd6d5cf2), but macOS Tahoe changed the log entry monitored by the script, so I had to modify it.
 
-It was that moment when I thought in create a CLI tool to simplify this for both Linux and OSX, creating: 
+It was at that moment that I thought of creating a CLI tool to simplify this for both Linux and macOS:
 
 > https://github.com/sergiocarracedo/on-a-meet
 
 # on-a-meet CLI
 
-This is a simple CLI tool, you only need to installed it using homebrew
+This is a simple CLI tool. You only need to install it using Homebrew:
 
 ```
 brew tap sergiocarracedo/homebrew-tap
 brew install on-a-meet
 ```
 
-And run the onboard assistant
+Then run the onboarding assistant:
 
 ```
 on-a-meet onboard
 ```
 
 It will ask you about:
-1. the detection mode: in linux we can use v4l2 or lsof
-2. the camera to observe: all or an specific camera
-3. the debounce and pooling time
-4. the command to execute on change to ON and to OFF: They can contain env variables. e.g. to set the input boolean on homeassistant: `curl -X POST http://192.168.0.104:8123/api/states/input_boolean.on_a_meet -H 'Content-Type: application/json' -d '{\"state\": \"on\"}' -H 'Authorization: Bearer ${HASS_TOKEN}'`
-5. If you use env variables the file to load with the env (optional)
-6. Ask you to test everything works and the camera state is detected
-7. To install the service
+1. The detection mode: on Linux, we can use v4l2 or lsof
+2. The camera to monitor: all cameras or a specific camera
+3. The debounce and polling times
+4. The commands to execute when the state changes to ON or OFF. They can contain environment variables. For example, to set the input boolean in Home Assistant: `curl -X POST http://192.168.0.104:8123/api/states/input_boolean.on_a_meet -H 'Content-Type: application/json' -d '{\"state\": \"on\"}' -H 'Authorization: Bearer ${HASS_TOKEN}'`
+5. The file from which to load environment variables, if you use them (optional)
+6. It will ask you to test that everything works and that the camera state is detected
+7. Whether to install the service
 
-After that the tool is installed as a service managing the changes in the camera status
+After that, the tool is installed as a service that manages changes in the camera status.
 
-> Check the documentation for more details:https://github.com/sergiocarracedo/on-a-meet#configuration
+> Check the documentation for more details: https://github.com/sergiocarracedo/on-a-meet#configuration
 
 
 ## See it in action (again)
 
 ::youtube[]{id="1Uizew2_PVQ"}
 
-## Working with multiple computers in home assistant
+## Working with multiple computers in Home Assistant
 
-As I mentioned before, I share this "LIVE" signal with my wife, that means the light must be on if one of the computers' webcam is on, but it should not turn off inmediately when a camera turns off but the other still on,
+As I mentioned before, I share this "LIVE" signal with my wife. This means the light must be on if one of the computers' webcams is on, but it should not turn off immediately when one camera turns off while the other is still on.
 
-In Home Assistant I manage that creating an input boolean helper per computer and turning on the light via an automatization:
+In Home Assistant, I manage that by creating an input boolean helper for each computer and turning on the light via an automation:
 
-#### Turn ON automatization
+#### Turn ON automation
 ```
 alias: On a meet light
   description: ''
@@ -102,7 +102,7 @@ alias: On a meet light
   mode: single
 ```
 
-### Turn off automatization
+### Turn off automation
 
 ```
 alias: On a meet off
@@ -146,7 +146,7 @@ actions:
 mode: single
 ```
 
-As you can see we use this method for 4 computers (personal and working laptops) and works find.
+As you can see, we use this method for four computers (personal and work laptops), and it works fine.
 
 
-I how you find this CLI tool useful and [any feedback](https://github.com/sergiocarracedo/on-a-meet/issues) is wellcomed as usual
+I hope you find this CLI tool useful, and [any feedback](https://github.com/sergiocarracedo/on-a-meet/issues) is welcome, as usual.
