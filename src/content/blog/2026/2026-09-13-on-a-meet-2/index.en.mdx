@@ -1,0 +1,152 @@
+---
+title: 'On a meet 2'
+pubDate: 2026-09-14
+slug: on-a-meet-cli
+heroVideo: ./cover.webm
+heroImage: ./cover.png
+heroImageMeta:
+  prompt: ''
+  author: 'Gemini Nano Banana + Ommi'
+tags:
+  - homeassistant
+  - meet
+  - productivity
+---
+
+Two years ago I :astro-ref[wrote and article about how to turn on a "LIVE"]{path="blog/2024/2024-06-16-real-world-on-a-meeting-light-sign"} light sign when the webcam is on (and turn off when the webcam turn off).
+
+As I mentioned in the original post, this is very useful for me as I share the working room with my wife, and this allows us to know when the other is on a meet even if is not talking to avoid noise.
+
+Thanks to the power of homeassistant, the use case got more complex, for example, now i turn on a 32x32 pixel screen, the govee hexa and other applicances when we are "live".
+
+When I join to New relic on 2024 I started to use a macos computer and I needed to find the way of do the same on mac as the detection method (v4l2) doesn't work on macos. I adapted the [script @antonmry created for macos](https://gist.github.com/antonmry/8bf2d07db75df538c385bfa1cd6d5cf2), but in Tahoe, the log observed changed and I should modify it. 
+
+It was that moment when I thought in create a CLI tool to simplify this for both Linux and OSX, creating: 
+
+> https://github.com/sergiocarracedo/on-a-meet
+
+# on-a-meet CLI
+
+This is a simple CLI tool, you only need to installed it using homebrew
+
+```
+brew tap sergiocarracedo/homebrew-tap
+brew install on-a-meet
+```
+
+And run the onboard assistant
+
+```
+on-a-meet onboard
+```
+
+It will ask you about:
+1. the detection mode: in linux we can use v4l2 or lsof
+2. the camera to observe: all or an specific camera
+3. the debounce and pooling time
+4. the command to execute on change to ON and to OFF: They can contain env variables. e.g. to set the input boolean on homeassistant: `curl -X POST http://192.168.0.104:8123/api/states/input_boolean.on_a_meet -H 'Content-Type: application/json' -d '{\"state\": \"on\"}' -H 'Authorization: Bearer ${HASS_TOKEN}'`
+5. If you use env variables the file to load with the env (optional)
+6. Ask you to test everything works and the camera state is detected
+7. To install the service
+
+After that the tool is installed as a service managing the changes in the camera status
+
+> Check the documentation for more details:https://github.com/sergiocarracedo/on-a-meet#configuration
+
+
+## See it in action (again)
+
+::youtube[]{id="1Uizew2_PVQ"}
+
+## Working with multiple computers in home assistant
+
+As I mentioned before, I share this "LIVE" signal with my wife, that means the light must be on if one of the computers' webcam is on, but it should not turn off inmediately when a camera turns off but the other still on,
+
+In Home Assistant I manage that creating an input boolean helper per computer and turning on the light via an automatization:
+
+#### Turn ON automatization
+```
+alias: On a meet light
+  description: ''
+  triggers:
+    - entity_id:
+        - input_boolean.on_a_meet
+      to:
+        - 'on'
+      trigger: state
+    - entity_id:
+        - input_boolean.on_a_meet_mac
+      to:
+        - 'on'
+      trigger: state
+    - entity_id:
+        - input_boolean.on_a_meet_patri
+      to:
+        - 'on'
+      trigger: state
+    - trigger: state
+      entity_id:
+        - input_boolean.on_a_meet_patri_xps
+      to:
+        - 'on'
+  conditions:
+    - condition: state
+      entity_id: input_boolean.office_sleep_mode
+      state: 'off'
+  actions:
+    - action: scene.turn_on
+      metadata: {}
+      target:
+        entity_id: scene.office_on_a_meet
+      data: {}
+  mode: single
+```
+
+### Turn off automatization
+
+```
+alias: On a meet off
+description: ''
+triggers:
+  - entity_id:
+      - input_boolean.on_a_meet
+    to: 'off'
+    trigger: state
+  - entity_id:
+      - input_boolean.on_a_meet_mac
+    to: 'off'
+    trigger: state
+  - entity_id:
+      - input_boolean.on_a_meet_patri
+    to: 'off'
+    trigger: state
+  - trigger: state
+    entity_id:
+      - input_boolean.on_a_meet_patri_xps
+    to:
+      - 'off'
+conditions:
+  - condition: state
+    entity_id: input_boolean.on_a_meet
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.on_a_meet_mac
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.on_a_meet_patri
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.on_a_meet_patri_xps
+    state: 'off'
+actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.office_on_a_meet_off
+mode: single
+```
+
+As you can see we use this method for 4 computers (personal and working laptops) and works find.
+
+
+I how you find this CLI tool useful and [any feedback](https://github.com/sergiocarracedo/on-a-meet/issues) is wellcomed as usual
