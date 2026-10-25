@@ -1,0 +1,129 @@
+---
+title: 'How to securely grant your agent access to your inbox'
+pubDate: 2026-10-25
+slug: securely-grant-agents-access-inbox
+heroVideo: ./cover.webm
+heroImage: ./cover.jpeg
+heroImageMeta:
+  prompt: ''
+  author: 'Gemini Nano Banana + Ommi'
+tags:
+  - ai
+  - agents
+  - email
+  - productivity
+---
+
+We are in the agentic age, nobody can doubt it, and to make agents for powerful and useful we are giving then access to our online tools: Google Drive, email, calendar, browser, slack, github, ... The list is infinite.
+
+One of the tools I was reticent to give agent access is the email
+
+# Why giving agent access to your inbox is a very bad idea
+
+Email is not only the a communication tool to send text and files it is the way most services use to identify their users. When you register in any online service, you need an email account (or in some cases, fortunatelty more and more, OAuth using another service).
+
+Just think what a malicious person (or agent) can do if have access to your mail inbox:
+
+- Get recovery or login codes
+- Allow to use "recover my password" and get the link to generate the new password for any account associated to your email address
+- Impersonate you creating accounts in services
+- Impersonate you with friends, teammates or clients.
+- Get access to confidencial or personal information.
+
+**The risk is very high.**
+
+Giving credentials to an agent to access to the inbox, opens a new attack vector and new risks.
+
+- Agent could leak the credentials (this is mitigable using tools like [himalaya cli](https://github.com/pimalaya/himalaya) as the agent has no direct access to the credentials, but still having access to the full mailbox)
+- A prompt injection can cheat the agent:
+  - to reveal private info (confidential info, account recovery codes, etc).
+  - to send and email in your name
+- Agent make a mistake and send an email to the incorrect recipient
+
+
+# Finding a solution.
+
+I am very aware of the positive value of give access to some emails to the agent, but not to all, so I started to think in a possible solution:
+
+## Decicated email account
+
+One posible solution to mitigate risks is to create an email account only for the bot, and forward the emails you thinks are safe to that account from your personal account.
+
+It can work for specific and simple cases, but need to reconfigure the forwards on any change and the way to filter the emails to forward lays on your email provider, not all offers the same filter capabilities. 
+
+If you have multiple agents, and want to give access to different emails you need to create multiple account one per agent, adding more complexity.
+
+It is hard (impossible in most cases) to limit the recipients or the attachments allowed
+
+# SirenoRelay: Give access to inbox via a relay mcp
+
+This is the reason way [SirenoRelay](https://relay.sireno.dev/) born.
+
+SirenoRelay is a tool (Linux and OSX) provides a MCP server you can run via CLI or service, or in a container (recommeded) and is between your agent and your email account: inbox and sender.
+
+It uses himalaya cli under the hood as email connection provider (I plan to add more providers in the future), and allows you to define connection profiles (the rules regarding what the user/agent can see, or not see), It has the user concept that is not related to the email account users, you define the related profile to the user, and that are the rules that applies to that user.
+
+## Lets see with an example
+
+Imagine you want to give access to your agent to the supermarket tickets, you can just configure SirenoRelay to allow access to emails came from 'tickets@supermarket.com', but for organization only the ones are in the 'Invoices' folder
+
+```
+profiles:
+    ticketprofile:
+        folders:
+            allow:
+                - ro:Invoices
+        inbound:
+            addresses:
+                allow:
+                    - 'tickets@@supermarket.com'
+            attachments:
+                allow: ["application/pdf"]
+        outbound:
+users:
+    Agent:
+        provider: default
+        profile: ticketprofile
+        token_hash: 6bbad1ac753370e6e4da2345aa5716d371adcd9af81b2b56d12f6f0eda5f38bb
+```
+
+
+With this config the agent must to use the token (you define the password/token for the user and the tool store the `token_hash` for more security). Each token is related to an user and a profile.
+
+It is important to mention that the relay blocks everything is not explicitely allowed, for example, as we left the `outbound` section empty it can not send email to anyone.
+
+The folders config allow to access in read-only mode (`ro`) to the `Invoices` folder, the agent doesn't even know other folders exists. It only see the allowed ones.
+
+Even in that folder(s) there are emaisl from other senders the agent only can see (list or read) the ones sender is `tickets@@supermarket.com` nothing else
+
+Regarding the attachments, the agent only will get the ones are allowed (there are 2 hidden modes in this case, one where the agent know there is an attachment, but it has no access and other where the agent doen't know anything about the attachment(s))
+
+
+There are more rules you can use: The subject, the body content (if the body has some words the email will be not listed)
+
+You can remove email links and use an external scanner, like `gitleaks` to check if an email contains a secret
+
+the toll includes a dryrun checker you can check if an supposed email with some characterists pass or are denied `sirenorelay policy-check --user finance-agent --folder INBOX/Invoices`
+
+
+
+## How to install it
+
+You can use homebrew or give your agent a prompt to do it automatically https://relay.sireno.dev/#install
+
+It also provides a skill to install and config the tool making it easy
+
+
+## homeassistant Addon (App)
+
+My main use case for me is to let hermes agents I have running in my HAOS (via an [addon I created](https://github.com/sergiocarracedo/hermes-ha-addon)) access to my email to do thing like ask about when it was the last time I bought cat litter (the agent can read my supermarkets tickted and find that info). 
+
+So to run this service in the HAOS seems a logic step, so I packet the tool in a homeassistant Addon and provide a UI interface to simplify the config https://github.com/sergiocarracedo/sireno-relay-ha-addon
+
+
+![Ha addon](ha-addon.png)
+
+
+# What is next
+
+I plan to allow an user to use multiple profiles (the restrictive rule applies in case of conflict) and to continue improving the documentation and allowing to use more providers in himlaya, like OAuth ones.
