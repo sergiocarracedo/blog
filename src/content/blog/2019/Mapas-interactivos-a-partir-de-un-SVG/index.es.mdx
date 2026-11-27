@@ -22,13 +22,13 @@ Si lo abrimos vemos que cumple la condición de que cada provincia esté en un p
 <path id="ESP5840" name="Pontevedra" d="M451.9 ...." >
 ```
 
-El siguiente paso es convertir ese SVG a JSON para facilitar el manejo con JS, yo he usado esta herramienta https://www.freeformatter.com/xml-to-json-converter.html#ad-output, aunque hay librería para hacer la conversión _al vuelo_ desde JS.
+El siguiente paso es convertir ese SVG a JSON para facilitar el manejo con JS. Puedes usar el [conversor de XML a JSON de Vayce](https://vayce.app/tools/data-format-converter/xml-to-json/), aunque también hay librerías para hacer la conversión _al vuelo_ desde JS. Ten en cuenta que Vayce usa claves como `@_id`, `@_name` y `@_d` para los atributos, mientras que el ejemplo de este artículo usa `@id`, `@name` y `@d`, por lo que tendrás que adaptar las claves y la estructura del JSON generado al código del ejemplo.
 
 Lo que nos dejará algo como esto:
 
 ::iframe[]{src="https://codesandbox.io/embed/vue-template-fct8t?fontsize=14&hidenavigation=1&module=%2Fsrc%2Fcomponents%2FSpainProvincesMap%2Fspain-provinces.json&view=editor"}
 
-Para volver a convertir esta información a un SVG que podamos manipular usé [svg.js](https://svgjs.com/)
+Para volver a convertir esta información a un SVG que podamos manipular usé [svg.js](https://svgjs.dev/)
 
 La estrategia consiste en generar de nuevo el SVG desde el componente de Vue pero añadiendo los eventos y necesarios, para ello una vez montado el componente, y usando _svg.js_ creamos un _path_ por cada provincia, este _path_ viene definido por la _key_ **@d** del json que generamos a partir del SVG.
 
@@ -77,3 +77,5 @@ Y este el resultado final.
 ::iframe[]{src="https://codesandbox.io/embed/vue-template-fct8t?fontsize=14&view=preview" width="100%" height="600px"}
 
 El ejemplo completo lo he dejado en [codesandbox.io](https://codesandbox.io/s/spainmapcomponent-fct8t)
+
+**Actualización (noviembre de 2026):** He sustituido el enlace al conversor original, que ya no está disponible, y actualizado el enlace de SVG.js. Gracias a Gerasimos Mourelatos por avisarme y sugerir una alternativa.
