@@ -31,13 +31,13 @@ If we open it, we see that it meets the condition of each province being in a pa
 <path id="ESP5840" name="Pontevedra" d="M451.9 ...." >
 ```
 
-The next step is to convert that SVG to JSON to make it easier to handle with JS. I used this tool: https://www.freeformatter.com/xml-to-json-converter.html#ad-output, although there are libraries to perform the conversion "on the fly" from JS.
+The next step is to convert that SVG to JSON to make it easier to handle with JS. You can use [Vayce's XML to JSON converter](https://vayce.app/tools/data-format-converter/xml-to-json/), although there are also libraries to perform the conversion "on the fly" from JS. Note that Vayce uses keys such as `@_id`, `@_name`, and `@_d` for attributes, while this article's example uses `@id`, `@name`, and `@d`, so you'll need to adapt the generated JSON's keys and structure to the example code.
 
 This will leave us with something like this:
 
 ::iframe[]{src="https://codesandbox.io/embed/vue-template-fct8t?fontsize=14&hidenavigation=1&module=%2Fsrc%2Fcomponents%2FSpainProvincesMap%2Fspain-provinces.json&view=editor"}
 
-To convert this information back into an SVG that we can manipulate, I used [svg.js](https://svgjs.com/)
+To convert this information back into an SVG that we can manipulate, I used [svg.js](https://svgjs.dev/)
 
 The strategy consists of regenerating the SVG from the Vue component while adding the necessary events. To do this, once the component is mounted and using _svg.js_, we create a _path_ for each province. This _path_ is defined by the **@d** _key_ of the JSON we generated from the SVG.
 
@@ -86,5 +86,7 @@ And this is the final result.
 ::iframe[]{src="https://codesandbox.io/embed/vue-template-fct8t?fontsize=14&view=preview" width="100%" height="600px"}
 
 I have left the complete example on [codesandbox.io](https://codesandbox.io/s/spainmapcomponent-fct8t)
+
+**Update (November 2026):** I replaced the link to the original converter, which is no longer available, and updated the SVG.js link. Thanks to Gerasimos Mourelatos for letting me know and suggesting an alternative.
 
 ---
