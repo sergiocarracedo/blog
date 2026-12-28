@@ -1,0 +1,16 @@
+src/content/blog/2019/Mapas-interactivos-a-partir-de-un-SVG/index.en.t.mdx
+  h_f90ee31b03fc41 34,40,90-92
+src/content/blog/2019/Mapas-interactivos-a-partir-de-un-SVG/index.es.mdx
+  h_f90ee31b03fc41 25,31,80-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f686f6730d48220434545c5a7edac68c8f64bce",
+  "prompts": {},
+  "humans": {
+    "h_f90ee31b03fc41": {
+      "author": "Sergio Carracedo <hi@sergiocarracedo.es>"
+    }
+  }
+}
