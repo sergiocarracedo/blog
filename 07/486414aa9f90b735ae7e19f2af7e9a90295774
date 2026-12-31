@@ -1,0 +1,33 @@
+src/content/blog/2026/2026-12-28-2026-in-a-nutshell/index.en.mdx
+  s_bd2278f911e9ad::t_aef2dc1b39f644 59-60,73-79,81-82,123
+  h_f90ee31b03fc41 3,5,90,92,94-96,98-99,101-105,114,116,118-119,127
+  s_bd2278f911e9ad::t_074ac831683aff 24,97
+  s_bd2278f911e9ad::t_fdab0f5a370dba 40,44
+src/styles/tailwind.css
+  s_bd2278f911e9ad::t_b47b8ad33901f8 39
+src/styles/prose.css
+  s_bd2278f911e9ad::t_0729149ab095cf 31,36,41,46,51,56
+  s_bd2278f911e9ad::t_3dfba6d054f916 32,37,42,47
+  s_bd2278f911e9ad::t_4517bb0336db4d 30,35,40,45,50,52,55,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07486414aa9f90b735ae7e19f2af7e9a90295774",
+  "prompts": {},
+  "humans": {
+    "h_f90ee31b03fc41": {
+      "author": "Sergio Carracedo <hi@sergiocarracedo.es>"
+    }
+  },
+  "sessions": {
+    "s_bd2278f911e9ad": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d33d09053ffeOovRuXdc6pwRGv",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Sergio Carracedo <hi@sergiocarracedo.es>"
+    }
+  }
+}
